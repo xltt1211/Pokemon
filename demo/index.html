@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>宝可梦图鉴 · 概念 Demo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+          <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 3.5A6.5 6.5 0 0 1 18.47 12H14a2 2 0 1 0-4 0H5.53A6.5 6.5 0 0 1 12 5.5Z" fill="#e63946"/>
+          <circle cx="12" cy="12" r="2.4" fill="#fff"/>
+          <circle cx="12" cy="12" r="1.1" fill="#20242e"/>
+        </svg>
+      </span>
+      <span class="brand-name">宝可梦图鉴</span>
+      <span class="brand-tag">概念 Demo</span>
+    </div>
+    <nav class="tabs">
+      <button class="tab is-active" data-view="pokedex">图鉴</button>
+      <button class="tab" data-view="moves">招式</button>
+      <button class="tab" data-view="types">克制</button>
+      <button class="tab" data-view="compare">对比</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="view is-active" data-view-panel="pokedex">
+      <div class="hero">
+        <div class="hero-copy">
+          <h1>宝可梦图鉴</h1>
+          <p class="hero-sub">全世代宝可梦资料 · 示例数据 20 只</p>
+        </div>
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" stroke="#6b7280" stroke-width="2"/>
+            <path d="m16.5 16.5 4 4" stroke="#6b7280" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <input id="search-input" type="search" placeholder="搜索编号 / 中文名 / 英文名 / 日文名" autocomplete="off">
+        </div>
+        <div class="filter-row">
+          <div class="chip-row" id="gen-chips"></div>
+          <select id="type-filter" aria-label="按属性筛选"></select>
+          <select id="class-filter" aria-label="按稀有度筛选">
+            <option value="">全部宝可梦</option>
+            <option value="legendary">传说宝可梦</option>
+            <option value="mythical">幻之宝可梦</option>
+          </select>
+        </div>
+      </div>
+      <div class="content">
+        <div class="result-line"><span id="result-count"></span></div>
+        <div id="pokedex-grid" class="pokemon-grid"></div>
+      </div>
+    </section>
+
+    <section class="view" data-view-panel="detail">
+      <div class="content">
+        <button class="back-btn" id="detail-back">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
+            <path d="M15 5 8 12l7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>返回图鉴</span>
+        </button>
+        <div id="detail-body"></div>
+      </div>
+    </section>
+
+    <section class="view" data-view-panel="moves">
+      <div class="hero hero-compact">
+        <div class="hero-copy">
+          <h1>招式库</h1>
+          <p class="hero-sub">示例招式 34 个</p>
+        </div>
+        <div class="filter-row">
+          <div class="search-box search-box-inline">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" stroke="#6b7280" stroke-width="2"/>
+              <path d="m16.5 16.5 4 4" stroke="#6b7280" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <input id="move-search" type="search" placeholder="搜索招式" autocomplete="off">
+          </div>
+          <select id="move-type-filter" aria-label="按属性筛选招式"></select>
+          <select id="move-cat-filter" aria-label="按分类筛选招式">
+            <option value="">全部分类</option>
+            <option value="物理">物理</option>
+            <option value="特殊">特殊</option>
+            <option value="变化">变化</option>
+          </select>
+        </div>
+      </div>
+      <div class="content">
+        <div class="moves-layout">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>名称</th><th>属性</th><th>分类</th><th>威力</th><th>命中</th><th>PP</th></tr>
+              </thead>
+              <tbody id="moves-body"></tbody>
+            </table>
+          </div>
+          <aside class="move-detail" id="move-detail"></aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" data-view-panel="types">
+      <div class="hero hero-compact">
+        <div class="hero-copy">
+          <h1>属性克制</h1>
+          <p class="hero-sub">第九世代规则 · 攻击 / 防御双视角</p>
+        </div>
+        <div class="seg" id="type-mode">
+          <button class="seg-btn is-active" data-mode="attack">攻击</button>
+          <button class="seg-btn" data-mode="defense">防御</button>
+        </div>
+      </div>
+      <div class="content">
+        <div class="type-summary" id="type-summary"></div>
+        <div class="table-wrap">
+          <table class="type-table" id="type-table"></table>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" data-view-panel="compare">
+      <div class="hero hero-compact">
+        <div class="hero-copy">
+          <h1>宝可梦对比</h1>
+          <p class="hero-sub">选择 2-4 只宝可梦，对比六维种族值</p>
+        </div>
+        <div class="filter-row">
+          <select id="compare-select" aria-label="选择宝可梦"></select>
+          <button class="add-btn" id="compare-add">添加</button>
+          <button class="ghost-btn" id="compare-clear">清空</button>
+        </div>
+      </div>
+      <div class="content">
+        <div class="compare-slots" id="compare-slots"></div>
+        <div id="compare-body"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>概念 Demo · 数据为示例子集</span>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
