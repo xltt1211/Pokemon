@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export function PokemonImage({
   src,
@@ -15,6 +15,11 @@ export function PokemonImage({
 }) {
   const [current, setCurrent] = useState(src);
   const [triedFallback, setTriedFallback] = useState(false);
+
+  useEffect(() => {
+    setCurrent(src);
+    setTriedFallback(false);
+  }, [src]);
 
   return (
     // eslint-disable-next-line @next/next/no-img-element

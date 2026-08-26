@@ -4,7 +4,10 @@ import { prisma } from "@/lib/prisma";
 import { TypeBadge } from "@/components/TypeBadge";
 import { PokemonImage } from "@/components/PokemonImage";
 
-export const dynamic = "force-dynamic";
+export async function generateStaticParams() {
+  const rows = await prisma.move.findMany({ select: { id: true } });
+  return rows.map((m) => ({ id: String(m.id) }));
+}
 
 export default async function MoveDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;

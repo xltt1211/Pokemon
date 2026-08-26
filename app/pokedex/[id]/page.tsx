@@ -9,8 +9,14 @@ import { PokemonImage } from "@/components/PokemonImage";
 import { TypeBadge } from "@/components/TypeBadge";
 import { StatBars } from "@/components/StatBars";
 import { EvolutionChain } from "@/components/EvolutionChain";
+import { FavoriteButton } from "@/components/FavoriteButton";
+import { ShinyImage } from "@/components/ShinyImage";
+import { FormSwitcher } from "@/components/FormSwitcher";
 
-export const dynamic = "force-dynamic";
+export async function generateStaticParams() {
+  const rows = await prisma.pokemon.findMany({ select: { id: true } });
+  return rows.map((p) => ({ id: String(p.id) }));
+}
 
 export async function generateMetadata({
   params,
@@ -71,6 +77,10 @@ export default async function PokemonDetailPage({
     where: { id: { in: [...chainIds] } },
   });
   const chainMap = new Map(chainMons.map((m) => [m.id, m]));
+  const forms = await prisma.pokemonForm.findMany({
+    where: { pokemonId: pokemon.id },
+    orderBy: { id: "asc" },
+  });
   const learnsetGroups = pokemon.learnsets.reduce<Record<string, typeof pokemon.learnsets>>(
     (acc, l) => {
       (acc[l.method] ??= []).push(l);
@@ -96,13 +106,16 @@ export default async function PokemonDetailPage({
       </Link>
       <div className="mt-4 grid gap-5 lg:grid-cols-[340px_1fr]">
         <aside
-          className="rounded-lg border border-line bg-white p-5 shadow-sm"
+          className="relative rounded-lg border border-line bg-white p-5 shadow-sm"
           style={{ backgroundColor: (TYPE_COLORS[pokemon.type1] ?? "#9096a0") + "18" }}
         >
+          <FavoriteButton pokemonId={pokemon.id} className="absolute right-4 top-4" />
           <div className="flex aspect-square items-center justify-center rounded-lg bg-white/70 p-4">
-            <PokemonImage
+            <ShinyImage
               src={pokemon.artworkUrl ?? ""}
               fallbackSrc={pokemon.spriteUrl ?? undefined}
+              shinySrc={pokemon.artworkShinyUrl}
+              shinyFallbackSrc={pokemon.spriteShinyUrl}
               alt={pokemon.nameZh}
               className="h-full w-full object-contain"
             />
@@ -211,6 +224,13 @@ export default async function PokemonDetailPage({
           mons={chainMap}
         />
       </section>
+
+      {forms.length > 0 && (
+        <section className="mt-5 rounded-lg border border-line bg-white p-5 shadow-sm">
+          <h2 className="mb-4 text-lg font-extrabold">形态</h2>
+          <FormSwitcher baseName={pokemon.nameZh} forms={forms} />
+        </section>
+      )}
 
       <section className="mt-5 rounded-lg border border-line bg-white p-5 shadow-sm">
         <h2 className="mb-4 text-lg font-extrabold">招式学习</h2>

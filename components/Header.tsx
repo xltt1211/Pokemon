@@ -10,6 +10,9 @@ const NAV = [
   { href: "/type-chart", label: "克制" },
   { href: "/compare", label: "对比" },
   { href: "/rankings", label: "排行" },
+  { href: "/favorites", label: "收藏" },
+  { href: "/calculator", label: "伤害" },
+  { href: "/team-checker", label: "队伍" },
 ];
 
 export function Header() {
@@ -24,7 +27,7 @@ export function Header() {
           </span>
           宝可梦图鉴
         </Link>
-        <nav className="flex gap-1 overflow-x-auto">
+        <nav className="no-scrollbar flex gap-1 overflow-x-auto">
           {NAV.map((item) => {
             const active =
               item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);

@@ -22,6 +22,8 @@ model Pokemon {
   flavor          String?
   artworkUrl      String?
   spriteUrl       String?
+  artworkShinyUrl String?
+  spriteShinyUrl  String?
   type1           String
   type2           String?
   abilities       String
@@ -34,12 +36,39 @@ model Pokemon {
   statsSpe        Int     @default(0)
   chainRootId     Int?
   learnsets       Learnset[]
+  forms           PokemonForm[]
   evoFrom         Evolution[] @relation("EvoFrom")
   evoTo           Evolution[] @relation("EvoTo")
 
   @@index([generation])
   @@index([chainRootId])
   @@index([type1])
+}
+
+model PokemonForm {
+  id               Int     @id
+  pokemonId        Int
+  nameZh           String
+  nameEn           String
+  formName         String
+  type1            String
+  type2            String?
+  abilities        String
+  hiddenAbility    String?
+  statsHp          Int     @default(0)
+  statsAtk         Int     @default(0)
+  statsDef         Int     @default(0)
+  statsSpa         Int     @default(0)
+  statsSpd         Int     @default(0)
+  statsSpe         Int     @default(0)
+  artworkUrl       String?
+  spriteUrl        String?
+  artworkShinyUrl  String?
+  spriteShinyUrl   String?
+
+  pokemon Pokemon @relation(fields: [pokemonId], references: [id], onDelete: Cascade)
+
+  @@index([pokemonId])
 }
 
 model Move {

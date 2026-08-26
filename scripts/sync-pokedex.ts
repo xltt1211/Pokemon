@@ -105,6 +105,14 @@ function spriteUrl(id: number) {
   return `https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/${id}.png`;
 }
 
+function artworkShinyUrl(id: number) {
+  return `https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/shiny/${id}.png`;
+}
+
+function spriteShinyUrl(id: number) {
+  return `https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/shiny/${id}.png`;
+}
+
 function methodText(details: any) {
   if (!details || details.length === 0) return "进化";
   const d = details[0];
@@ -396,6 +404,8 @@ async function main() {
             flavor: flavorZh,
             artworkUrl: artworkUrl(id),
             spriteUrl: spriteUrl(id),
+            artworkShinyUrl: artworkShinyUrl(id),
+            spriteShinyUrl: spriteShinyUrl(id),
             type1: types[0] ?? "normal",
             type2: types[1] ?? null,
             abilities: abilities.join("|"),
@@ -421,6 +431,8 @@ async function main() {
             flavor: flavorZh,
             artworkUrl: artworkUrl(id),
             spriteUrl: spriteUrl(id),
+            artworkShinyUrl: artworkShinyUrl(id),
+            spriteShinyUrl: spriteShinyUrl(id),
             type1: types[0] ?? "normal",
             type2: types[1] ?? null,
             abilities: abilities.join("|"),
